@@ -15,7 +15,7 @@
 
 ## Privacy, stated exactly
 
-- CounterWait runs no servers and uses no analytics, advertising or tracking tools. It doesn't sell or share information or track people across apps or websites.
+- The CounterWait app runs no servers and uses no analytics, advertising or tracking tools. The website (counterwait.app) counts visits with Cloudflare Web Analytics, which sets no cookies and doesn't identify visitors. It doesn't sell or share information or track people across apps or websites.
 - Data stays on the iPhone, with a backup in the user's own private iCloud. What's shared with family or a buddy moves through Apple's iCloud, stored in the account of the person who set up the group. The developer can't see it.
 - One exception: when someone opens a buddy request link or scans a "Scan to Approve My Tasks" QR code, their iPhone leaves the invite in the app's public iCloud database for up to 7 days, with an iCloud user ID Apple assigns for this app (not a name, phone number or email). So the App Store privacy label lists one item: User ID, used for app functionality, linked to the user, not used for tracking. "Collects no data at all" is not accurate; "collects only a User ID for buddy invites, never for tracking or ads" is.
 - Camera rep counting runs on the iPhone. Frames are analyzed and discarded; workouts are never recorded, saved or sent.
