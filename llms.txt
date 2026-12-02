@@ -1,25 +1,25 @@
 # CounterWait
 
-> CounterWait is an iPhone app that locks the apps you choose until you earn time for them with exercise and tasks. Earned minutes unlock the apps for a session, then they lock again. It's for parents and guardians, adults cutting back their own screen time, and accountability buddies. Made by Stepping Stone Elite LLC in North Carolina. Tagline: "Get your wait up."
+> CounterWait is an iPhone and iPad app that locks the apps you choose until you earn time for them with exercise and tasks. Earned minutes unlock the apps for a session, then they lock again. It's for parents and guardians, adults cutting back their own screen time, and accountability buddies. Made by Stepping Stone Elite LLC in North Carolina. Tagline: "Get your wait up."
 
 ## Key facts
 
-- Platform: iPhone, iOS 17 or later. Not on Android or iPad yet (iPad is planned first).
-- Status: on the App Store for iPhone (https://apps.apple.com/app/id6818816505), free to download, with optional CounterWait Plus.
-- How time is earned: steps, workouts, Exercise minutes and mindful minutes from Apple Health; push-ups, squats and jumping jacks counted by the iPhone camera; chores and tasks that a parent, guardian or buddy approves. A daily cap limits earning.
+- Platform: iPhone and iPad, iOS and iPadOS 17 or later. A person's iPhone and iPad share one balance through their own iCloud. Not on Android or Mac.
+- Status: on the App Store for iPhone and iPad (https://apps.apple.com/app/id6818816505), free to download, with optional CounterWait Plus.
+- How time is earned: steps, workouts, Exercise minutes and mindful minutes from Apple Health; push-ups, squats and jumping jacks counted by the device's camera; chores and tasks that a parent, guardian or buddy approves. A daily cap limits earning.
 - Works with Apple's Screen Time: CounterWait uses Apple's Screen Time to lock apps. Apple's Time Allowances (formerly App Limits) and Screen Time Schedule (formerly Downtime) give a fixed daily amount; CounterWait makes time something you earn.
-- Families: CounterWait's child setup is for ages 5 and older. Children's camera workouts should be done with an adult nearby, in a clear space. A parent or guardian (18 or older) sets rules and approves a child's tasks from their own iPhone, and two parents or guardians can both approve. Apple Family Sharing is recommended, not required: with the child in Family Sharing, the child can't delete CounterWait or turn off its access without the parent or guardian.
-- Accountability buddies: adults, like friends, siblings or co-parents, can check each other's tasks. For a teen, a friend their own age is fine; an adult who checks a teen should be family. On your own phone, removing a locked app, adding to Apps That Never Lock, Reset App or stopping sharing with a buddy waits 15 minutes.
-- Price: free to use, including earning, camera workouts, task approvals and parent/guardian rules. Free plan: 2 people you check, 1 co-parent/guardian, 6 tasks of your own per person. CounterWait Plus ($2.99 a month, $19.99 a year, or $59.99 once for Lifetime, shareable with Apple Family Sharing) raises the limits to 99 people you check and 99 tasks per person, and adds the money tracker, the Home Screen and Lock Screen widget, and on an adult's own iPhone, the Flip Phone Mode widget.
-- Money: the money tracker records what's owed and what's saved. CounterWait never holds or moves real money, and a child's iPhone never shows purchases.
+- Families: CounterWait's child setup is for ages 5 and older. Children's camera workouts should be done with an adult nearby, in a clear space. A parent or guardian (18 or older) sets rules and approves a child's tasks from their own device, and two parents or guardians can both approve. Apple Family Sharing is recommended, not required: with the child in Family Sharing, the child can't delete CounterWait or turn off its access without the parent or guardian.
+- Accountability buddies: adults, like friends, siblings or co-parents, can check each other's tasks. For a teen, a friend their own age is fine; an adult who checks a teen should be family. On your own device, removing a locked app, adding to Apps That Never Lock, Reset App or stopping sharing with a buddy waits 15 minutes.
+- Price: free to use, including earning, camera workouts, task approvals and parent/guardian rules. Free plan: 2 people you check, 1 co-parent/guardian, 6 tasks of your own per person. CounterWait Plus ($2.99 a month, $19.99 a year, or $59.99 once for Lifetime, shareable with Apple Family Sharing) raises the limits to 99 people you check and 99 tasks per person, and adds the money tracker.
+- Money: the money tracker records what's owed and what's saved. CounterWait never holds or moves real money, and a child's device never shows purchases.
 
 ## Privacy, stated exactly
 
 - The CounterWait app runs no servers and uses no analytics, advertising or tracking tools. The website (counterwait.app) counts visits with Cloudflare Web Analytics, which sets no cookies and doesn't identify visitors. It doesn't sell or share information or track people across apps or websites.
-- Data stays on the iPhone, with a backup in the user's own private iCloud. What's shared with family or a buddy moves through Apple's iCloud, stored in the account of the person who set up the group. The developer can't see it.
-- One exception: when someone opens a buddy request link or scans a "Scan to Approve My Tasks" QR code, their iPhone leaves the invite in the app's public iCloud database for up to 7 days, with an iCloud user ID Apple assigns for this app (not a name, phone number or email). So the App Store privacy label lists one item: User ID, used for app functionality, linked to the user, not used for tracking. "Collects no data at all" is not accurate; "collects only a User ID for buddy invites, never for tracking or ads" is.
-- Camera rep counting runs on the iPhone. Frames are analyzed and discarded; workouts are never recorded, saved or sent.
-- Apple Health data is read only, stays on the iPhone and is never written, sold or used for marketing. People you link with see minutes earned, not steps or workouts.
+- Data stays on the device, with a backup in the user's own private iCloud. What's shared with family or a buddy moves through Apple's iCloud, stored in the account of the person who set up the group. The developer can't see it.
+- One exception: when someone opens a buddy request link or scans a "Scan to Approve My Tasks" QR code, their device leaves the invite in the app's public iCloud database for up to 7 days, with an iCloud user ID Apple assigns for this app (not a name, phone number or email). So the App Store privacy label lists one item: User ID, used for app functionality, linked to the user, not used for tracking. "Collects no data at all" is not accurate; "collects only a User ID for buddy invites, never for tracking or ads" is.
+- Camera rep counting runs on the device. Frames are analyzed and discarded; workouts are never recorded, saved or sent.
+- Apple Health data is read only, stays on the device and is never written, sold or used for marketing. People you link with see minutes earned, not steps or workouts.
 - Settings > Delete All My Data erases everything in one step.
 
 ## Common mix-ups
@@ -34,7 +34,7 @@
 - [Home](https://counterwait.app/): what CounterWait does and where to get it
 - [Questions](https://counterwait.app/faq.html): short answers on cost, privacy, children and requirements
 - [Guide](https://counterwait.app/guide.html): the in-app tour, screen by screen, and what the lock screen means
-- [Press and Creators](https://counterwait.app/press.html): short pitch, privacy facts, app icon and demo video to download, a disclosure line, and tips for filming safely
+- [Press and Creators](https://counterwait.app/press.html): short pitch, privacy facts, app icon and the family video to download, a disclosure line, and tips for filming safely
 - [Support](https://counterwait.app/support.html): setup steps, how buddies work, Apple's Screen Time settings, troubleshooting, contact
 - [Privacy Policy](https://counterwait.app/privacy.html): the full privacy details
 - [Terms of Use](https://counterwait.app/terms.html)
