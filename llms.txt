@@ -40,6 +40,15 @@
 - [Terms of Use](https://counterwait.app/terms.html)
 - [What's Next](https://counterwait.app/roadmap.html): what's planned next, not promises
 
+## Articles
+
+- [How much screen time should kids have by age?](https://counterwait.app/screen-time-by-age.html): what the AAP, WHO and Canadian 24-Hour Movement Guidelines say, with sleep and activity numbers
+- [Exercise for screen time](https://counterwait.app/exercise-for-screen-time.html): the Goldfield 2006 randomized trial of earning TV time with activity, its limits, and how to try it
+- [Screen time rules for teens](https://counterwait.app/screen-time-rules-for-teens.html): Bradt 2023 (1,651 teens) on controlling vs explained limits, and the AAP family media plan
+- [Earned screen time](https://counterwait.app/earned-screen-time.html): how earned screen time works and where to be careful
+- [Lock a kid's iPhone until chores are done](https://counterwait.app/lock-iphone-until-chores-done.html)
+- [iPhone screen time limits for kids](https://counterwait.app/iphone-screen-time-limits-for-kids.html): Apple's Screen Time settings compared with earned time
+
 ## Contact
 
 support@counterwait.app · Stepping Stone Elite LLC, North Carolina
