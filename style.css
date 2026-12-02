@@ -118,7 +118,7 @@ footer.site a[aria-current="page"] { color: var(--ink); text-decoration: none; f
 .links a strong { display: block; color: var(--accent); }
 .links a span { color: var(--ink-2); font-size: 15px; }
 
-.dedication { text-align: center; margin-top: 1.5rem; opacity: 0.75; font-size: 0.9em; }
+.dedication { text-align: center; margin-top: 1.5rem; color: var(--ink-2); font-size: 0.9em; }
 .dedication abbr { text-decoration: none; cursor: help; }
 
 /* The ™ after the name, small so it doesn't crowd it. */
@@ -163,3 +163,7 @@ details.qa > p { margin: 12px 0; }
 .people { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 28px 0 8px; }
 .people img { width: 100%; height: auto; border-radius: 14px; box-shadow: var(--shadow); }
 @media (max-width: 520px) { .people { gap: 8px; } .people img { border-radius: 10px; } }
+details.transcript { max-width: 30rem; margin: 10px auto 0; padding: 0 16px; text-align: left; font-size: 15px; }
+details.transcript summary { cursor: pointer; color: var(--accent); font-weight: 600; text-align: center; }
+details.transcript summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+details.transcript ul { padding-left: 1.1rem; }
