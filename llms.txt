@@ -33,6 +33,9 @@
 
 - [Home](https://counterwait.app/): what CounterWait does and where to get it
 - [Questions](https://counterwait.app/faq.html): short answers on cost, privacy, children and requirements
+- [For Kids](https://counterwait.app/screen-time-app-for-kids.html): for parents of children 5 to 12; kids earn screen time with approved chores, steps and camera-counted exercise
+- [For Teens](https://counterwait.app/screen-time-app-for-teens.html): for parents of teens; rules a parent sets plus a way to earn more, or a teen's own device with a buddy
+- [For Yourself](https://counterwait.app/screen-time-app-for-adults.html): for adults locking their own apps and earning them back, alone or with a buddy
 - [Guide](https://counterwait.app/guide.html): the in-app tour, screen by screen, and what the lock screen means
 - [Press and Creators](https://counterwait.app/press.html): short pitch, privacy facts, app icon and the family video to download, a disclosure line, and tips for filming safely
 - [Support](https://counterwait.app/support.html): setup steps, how buddies work, Apple's Screen Time settings, troubleshooting, contact
