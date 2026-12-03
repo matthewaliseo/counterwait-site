@@ -36,11 +36,11 @@ header.site {
 }
 header.site .brand { margin-right: auto; }
 /* Phones: name and Join on one line, the three links on the next. */
-header.site nav { order: 3; flex-basis: 100%; }
+header.site nav { order: 3; flex-basis: 100%; justify-content: center; }
 .button.nav-cta { font-size: 15px; padding: 7px 14px; border-radius: 10px; white-space: nowrap; }
 @media (min-width: 640px) {
   header.site { padding-top: 20px; padding-bottom: 20px; }
-  header.site nav { order: 0; flex-basis: auto; }
+  header.site nav { order: 0; flex-basis: auto; justify-content: flex-start; }
 }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; color: var(--ink); text-decoration: none; }
 .brand img { border-radius: 8px; }
@@ -95,7 +95,9 @@ footer.site a[aria-current="page"] { color: var(--ink); text-decoration: none; f
 .text-link { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .demo-col .share-link { margin: 12px 0 0; }
 @media (min-width: 960px) {
-  body.home header.site, body.home main, body.home footer.site { max-width: 1040px; }
+  body.home header.site, body.home main { max-width: 1040px; }
+  /* Footer lines up with the cards above it (symmetry, Matthew 12-03). */
+  body.home footer.site { max-width: 792px; }
   .home main > :not(.hero):not(.demo-row) { max-width: 760px; margin-left: auto; margin-right: auto; }
   .home .hero { display: grid; grid-template-columns: 360px 1fr; gap: 64px; align-items: center; text-align: left; padding-top: 48px; }
   .home .hero .scene { margin: 0; }
