@@ -8,11 +8,12 @@
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../style.css">
 <style>
-  .steps { list-style: none; padding: 0; }
-  .steps li { padding: 10px 0; border-bottom: 1px solid rgba(43,30,74,.12); }
-  .steps li b { display: inline-block; min-width: 4.5em; }
-  .pass { color: #15803D; } .fail { color: #BE123C; } .wait { color: #6B6080; }
-  #apple-sign-in-button, #apple-sign-out-button { margin: 12px 0; min-height: 44px; }
+  .steps { margin: 16px 0; }
+  .steps .step { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .steps .step b { margin-right: .5em; }
+  .pass { color: #15803D; } .fail { color: #BE123C; } .wait { color: var(--ink-2); }
+  @media (prefers-color-scheme: dark) { .pass { color: #4ADE80; } .fail { color: #FB7185; } }
+  #apple-sign-in-button:not(:empty), #apple-sign-out-button:not(:empty) { margin: 12px 0; }
 </style>
 </head>
 <body>
@@ -25,10 +26,11 @@
 <div class="callout"><p><strong>What it does:</strong> it reads your CounterWait iCloud data without changing it, and shows only the kinds of records and how many. No names or details appear on screen. Then it makes one test record in a separate, empty area and deletes it. Nothing is sent anywhere except Apple.</p></div>
 <div id="apple-sign-in-button"></div>
 <div id="apple-sign-out-button"></div>
-<ol class="steps" id="steps"></ol>
+<div class="steps" id="steps" role="status" aria-live="polite"></div>
 </main>
 <footer class="site">
-  <p>CounterWait™ is a trademark of Stepping Stone Elite LLC, which makes it in North Carolina.</p>
+  <p>CounterWait™ is a trademark of Stepping Stone Elite LLC, which makes it in North Carolina. <a href="../faq.html">Questions</a> · <a href="../roadmap.html">What's Next</a> · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="../press.html">Press</a> · <a href="../support.html#contact">Contact</a> · <a href="mailto:support@counterwait.app">support@counterwait.app</a></p>
+  <p class="dedication"><em>For my wife and kids, who believed in this first.</em><br><abbr title="Soli Deo Gloria">S.D.G.</abbr></p>
 </footer>
 <script src="https://cdn.apple-cloudkit.com/ck/2/cloudkit.js"></script>
 <script>
@@ -37,15 +39,19 @@
   var API_TOKEN = "PASTE_TOKEN_HERE";
   var CONTAINER = "iCloud.com.matthewaliseo.screentimebank";
   var list = document.getElementById("steps");
+  var allPassed = true;
+  var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
 
   // Only counts, record types and error codes are ever shown or logged.
   function row(name) {
-    var li = document.createElement("li");
+    var li = document.createElement("div");
+    li.className = "step";
     li.innerHTML = '<b class="wait">Working</b> ' + name;
     list.appendChild(li);
     return {
       pass: function (text) { li.innerHTML = '<b class="pass">Pass</b> ' + name + (text ? ": " + text : ""); },
       fail: function (err) {
+        allPassed = false;
         var code = err && (err.ckErrorCode || err.serverErrorCode) || "unknown error";
         li.innerHTML = '<b class="fail">Fail</b> ' + name + ": " + code;
       }
@@ -99,7 +105,12 @@
           return db.deleteRecordZones([zoneID]).then(function (d) {
             if (d.hasErrors) throw d.errors[0];
             gone.pass("deleted, nothing left behind");
-          }, function (e) { gone.fail(e); });
+          }, function (e) {
+            allPassed = false;
+            var code = e && (e.ckErrorCode || e.serverErrorCode) || "unknown error";
+            gone.fail(e);
+            row("Test area NOT deleted: tell Claude").fail({ ckErrorCode: code });
+          });
         });
     }).catch(function (e) { made.fail(e); });
   }
@@ -118,7 +129,13 @@
     }).then(function () {
       return writeTest(container.privateCloudDatabase);
     }).then(function () {
-      row("Done").pass("you can close this page");
+      if (allPassed) row("Done").pass("everything worked; you can close this page");
+      else {
+        var li = document.createElement("div");
+        li.className = "step";
+        li.innerHTML = '<b class="fail">Fail</b> Finished with problems: see above';
+        list.appendChild(li);
+      }
     });
   }
 
@@ -129,8 +146,8 @@
       apiTokenAuth: {
         apiToken: API_TOKEN,
         persist: false,
-        signInButton: { id: "apple-sign-in-button", theme: "black" },
-        signOutButton: { id: "apple-sign-out-button", theme: "black" }
+        signInButton: { id: "apple-sign-in-button", theme: dark ? "white" : "black" },
+        signOutButton: { id: "apple-sign-out-button", theme: dark ? "white" : "black" }
       },
       environment: "production"
     }]
