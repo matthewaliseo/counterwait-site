@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>iCloud Link Test | CounterWait</title>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<style>
+  .steps { list-style: none; padding: 0; }
+  .steps li { padding: 10px 0; border-bottom: 1px solid rgba(43,30,74,.12); }
+  .steps li b { display: inline-block; min-width: 4.5em; }
+  .pass { color: #15803D; } .fail { color: #BE123C; } .wait { color: #6B6080; }
+  #apple-sign-in-button, #apple-sign-out-button { margin: 12px 0; min-height: 44px; }
+</style>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../"><img src="../icon.svg" alt="" width="32" height="32"><span>CounterWait<sup class="tm">™</sup></span></a>
+</header>
+<main>
+<h1>iCloud Link Test</h1>
+<p>This page checks that CounterWait's iCloud data can be reached the same way the Android app will reach it. Sign in with the Apple Account your family uses in CounterWait.</p>
+<div class="callout"><p><strong>What it does:</strong> it reads your CounterWait iCloud data without changing it, and shows only the kinds of records and how many. No names or details appear on screen. Then it makes one test record in a separate, empty area and deletes it. Nothing is sent anywhere except Apple.</p></div>
+<div id="apple-sign-in-button"></div>
+<div id="apple-sign-out-button"></div>
+<ol class="steps" id="steps"></ol>
+</main>
+<footer class="site">
+  <p>CounterWait™ is a trademark of Stepping Stone Elite LLC, which makes it in North Carolina.</p>
+</footer>
+<script src="https://cdn.apple-cloudkit.com/ck/2/cloudkit.js"></script>
+<script>
+(function () {
+  "use strict";
+  var API_TOKEN = "PASTE_TOKEN_HERE";
+  var CONTAINER = "iCloud.com.matthewaliseo.screentimebank";
+  var list = document.getElementById("steps");
+
+  // Only counts, record types and error codes are ever shown or logged.
+  function row(name) {
+    var li = document.createElement("li");
+    li.innerHTML = '<b class="wait">Working</b> ' + name;
+    list.appendChild(li);
+    return {
+      pass: function (text) { li.innerHTML = '<b class="pass">Pass</b> ' + name + (text ? ": " + text : ""); },
+      fail: function (err) {
+        var code = err && (err.ckErrorCode || err.serverErrorCode) || "unknown error";
+        li.innerHTML = '<b class="fail">Fail</b> ' + name + ": " + code;
+      }
+    };
+  }
+
+  function countTypes(records, into) {
+    records.forEach(function (r) { if (r.recordType) into[r.recordType] = (into[r.recordType] || 0) + 1; });
+  }
+  function summary(counts) {
+    var keys = Object.keys(counts).sort();
+    if (!keys.length) return "no records";
+    return keys.map(function (k) { return k + " " + counts[k]; }).join(", ");
+  }
+
+  // Read every record in every zone of one database, counting by type.
+  function readDatabase(db) {
+    var counts = {};
+    return db.fetchAllRecordZones().then(function (res) {
+      if (res.hasErrors) throw res.errors[0];
+      var zones = res.zones.filter(function (z) { return z.zoneID.zoneName !== "_defaultZone"; });
+      var chain = Promise.resolve();
+      zones.forEach(function (z) {
+        chain = chain.then(function () { return readZone(db, z.zoneID, null, counts); });
+      });
+      return chain.then(function () { return { zones: zones.length, counts: counts }; });
+    });
+  }
+  function readZone(db, zoneID, syncToken, counts) {
+    var zone = { zoneID: zoneID };
+    if (syncToken) zone.syncToken = syncToken;
+    return db.fetchRecordZoneChanges([zone]).then(function (res) {
+      if (res.hasErrors) throw res.errors[0];
+      var z = res.zones[0];
+      countTypes(z.records || [], counts);
+      if (z.moreComing) return readZone(db, zoneID, z.syncToken, counts);
+    });
+  }
+
+  function writeTest(db) {
+    var name = "AndroidLinkTest" + Date.now();
+    var made = row("Make a test area and one test record");
+    return db.saveRecordZones([{ zoneName: name }]).then(function (res) {
+      if (res.hasErrors) throw res.errors[0];
+      var zoneID = res.zones[0].zoneID;
+      return db.saveRecords([{ recordType: "Activity", recordName: "link-test", fields: {} }], { zoneID: zoneID })
+        .then(function (r) {
+          if (r.hasErrors) throw r.errors[0];
+          made.pass("written");
+          var gone = row("Delete the test area");
+          return db.deleteRecordZones([zoneID]).then(function (d) {
+            if (d.hasErrors) throw d.errors[0];
+            gone.pass("deleted, nothing left behind");
+          }, function (e) { gone.fail(e); });
+        });
+    }).catch(function (e) { made.fail(e); });
+  }
+
+  function run(container) {
+    var you = row("Signed in with Apple");
+    you.pass("yes");
+    var priv = row("Read your own iCloud data");
+    return readDatabase(container.privateCloudDatabase).then(function (r) {
+      priv.pass(r.zones + " areas; " + summary(r.counts));
+    }, function (e) { priv.fail(e); }).then(function () {
+      var shared = row("Read family data shared with you");
+      return readDatabase(container.sharedCloudDatabase).then(function (r) {
+        shared.pass(r.zones + " areas; " + summary(r.counts));
+      }, function (e) { shared.fail(e); });
+    }).then(function () {
+      return writeTest(container.privateCloudDatabase);
+    }).then(function () {
+      row("Done").pass("you can close this page");
+    });
+  }
+
+  if (!window.CloudKit) { row("Load Apple's iCloud code").fail({ ckErrorCode: "could not load" }); return; }
+  CloudKit.configure({
+    containers: [{
+      containerIdentifier: CONTAINER,
+      apiTokenAuth: {
+        apiToken: API_TOKEN,
+        persist: false,
+        signInButton: { id: "apple-sign-in-button", theme: "black" },
+        signOutButton: { id: "apple-sign-out-button", theme: "black" }
+      },
+      environment: "production"
+    }]
+  });
+  var container = CloudKit.getDefaultContainer();
+  function waitForSignIn() {
+    container.whenUserSignsIn().then(function () { run(container); }).catch(function (e) { row("Sign in").fail(e); });
+  }
+  container.setUpAuth().then(function (user) {
+    if (user) run(container); else waitForSignIn();
+  }).catch(function (e) { row("Connect to iCloud").fail(e); });
+})();
+</script>
+</body>
+</html>
