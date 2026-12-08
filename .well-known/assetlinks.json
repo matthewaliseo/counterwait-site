@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.counterwait.app",
+      "sha256_cert_fingerprints": [
+        "99:FD:31:9D:AC:0A:7A:8C:73:19:91:10:52:D9:0D:8F:BA:B6:B4:FF:05:B1:97:F8:A9:84:3D:9A:76:B3:DE:19"
+      ]
+    }
+  }
+]
