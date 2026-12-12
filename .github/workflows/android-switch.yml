@@ -1,0 +1,54 @@
+name: Android switch
+# Turns an Android feature off or on for everyone (config/android.json on
+# counterwait.app). Run only on Matthew's word. Off never deletes data.
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "off, on, notice or clear-notice"
+        type: choice
+        options: ['off', 'on', 'notice', 'clear-notice']
+        required: true
+      feature:
+        description: Feature (for off/on)
+        type: choice
+        options: [googleSync, googleInvites, buddyLinks, cameraWorkouts, healthPay, backupRestore]
+        required: false
+      minimum_build:
+        description: Only builds below this versionCode (empty = every build)
+        required: false
+        default: ""
+      message:
+        description: Words people see (300 characters at most)
+        required: false
+        default: ""
+permissions:
+  contents: write
+concurrency:
+  group: android-switch
+  cancel-in-progress: false
+jobs:
+  flip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Change the file
+        env:
+          ACTION: ${{ inputs.action }}
+          FEATURE: ${{ inputs.feature }}
+          BUILD: ${{ inputs.minimum_build }}
+          MESSAGE: ${{ inputs.message }}
+        run: python3 .github/scripts/android_switch.py "$ACTION" "$FEATURE" "$BUILD" "$MESSAGE"
+      - name: Publish
+        env:
+          ACTION: ${{ inputs.action }}
+          FEATURE: ${{ inputs.feature }}
+        run: |
+          git config user.name "counterwait-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add config/android.json
+          if git diff --cached --quiet; then echo "No change."; exit 0; fi
+          git commit -m "Android switch: $ACTION $FEATURE"
+          git push origin HEAD:main
