@@ -222,3 +222,23 @@ details.transcript ul { padding-left: 1.1rem; }
 /* Starts lower in the app gradient so small white text keeps AA contrast. */
 .beta { background: var(--brush), linear-gradient(180deg, #CF3930, #B8233F 55%, #A31750); color: #FFFFFF; box-shadow: 0 10px 28px rgba(163,23,80,.25); }
 .beta p, .beta .fine, .beta .featured a { color: #FFFFFF; }
+
+/* Back to top: round button, bottom right, after scrolling down. */
+.to-top-btn { position: fixed; right: 16px; bottom: 16px; z-index: 20; width: 48px; height: 48px; border-radius: 50%; border: 0; display: grid; place-items: center; cursor: pointer; color: #FFFFFF; background: var(--brush), var(--hero); box-shadow: 0 6px 18px rgba(0,0,0,.28); opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .2s, transform .2s, visibility .2s; }
+.to-top-btn.show { opacity: 1; visibility: visible; transform: none; }
+.to-top-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .to-top-btn { transition: none; } }
+@media print { .to-top-btn { display: none; } }
+
+/* QR code to the App Store: only on computers, so someone reading on a laptop can get it onto their iPhone or iPad. */
+.get-qr { display: none; }
+@media (hover: hover) and (pointer: fine) and (min-width: 760px) {
+  .get-qr { display: flex; align-items: center; gap: 14px; }
+}
+.get-qr img { width: 112px; height: 112px; padding: 6px; background: #FFFFFF; border-radius: 12px; flex: none; }
+.get-qr p { margin: 0; font-size: 15px; line-height: 1.45; max-width: 220px; }
+.band .get-qr { margin-top: 18px; }
+.band .get-qr p { color: #FFFFFF; }
+footer.site .get-qr { margin: 14px 0 6px; }
+footer.site .get-qr img { width: 96px; height: 96px; box-shadow: 0 0 0 1px var(--line); }
+.home .band .get-qr p { font-size: 16px; margin: 0; max-width: 240px; }
