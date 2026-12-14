@@ -261,3 +261,17 @@ footer.site .get-qr img { width: 96px; height: 96px; box-shadow: 0 0 0 1px var(-
 .keeps p { margin: 8px 0; }
 /* Home band starts a step lower in the app gradient so the white intro text keeps 4.5:1 (WCAG AA). */
 .home .band { background: var(--brush), linear-gradient(180deg, #D63F24 0%, #CF3930 22%, #B8233F 66%, #A31750 100%); }
+
+/* Selling pages: the same brushed orange band as the home page, and app screens in phone frames. */
+.page-band { background: var(--brush), linear-gradient(180deg, #D63F24 0%, #CF3930 22%, #B8233F 66%, #A31750 100%); color: #FFFFFF; }
+.page-band-in { max-width: 760px; margin: 0 auto; padding: 28px 16px 32px; }
+.page-band h1 { color: #FFFFFF; margin: 0 0 8px; text-wrap: balance; }
+.page-band p, .page-band .lede, .page-band .meta, .page-band .fine { color: #FFFFFF; }
+.page-band a:not(.button) { color: #FFFFFF; }
+.page-band .button { background: #FFFFFF; color: #C2410C !important; }
+.page-band .button:focus-visible { outline-color: #FFFFFF; }
+.page-band p.fine { font-size: 15px; margin-top: 10px; }
+.page-band:focus { outline: none; }
+.sell .shot { width: 260px; }
+.sell .shot picture { display: block; padding: 3.6%; border-radius: 16% / 7.4%; background: linear-gradient(145deg, #3A3B42, #0B0B0E 40%, #26262C); box-shadow: 0 0 0 1.5px #6E7078, 0 18px 40px rgba(0,0,0,.35); }
+.sell .shot img { border-radius: 13.2% / 6.1%; box-shadow: none; }
