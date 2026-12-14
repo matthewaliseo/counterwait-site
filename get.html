@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<title>Get CounterWait</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="canonical" href="https://counterwait.app/">
+<script>
+// Where the QR code lands: sends each device to its store. When the Android app is live, add its Play link here.
+(function () {
+  var ua = navigator.userAgent || '';
+  var appStore = 'https://apps.apple.com/app/id6818816505';
+  if (!/Android/i.test(ua)) { location.replace(appStore); }
+})();
+</script>
+</head>
+<body class="invite">
+<main id="main">
+  <section class="hero">
+    <img src="icon.svg" alt="" width="120" height="120">
+    <h1>Get CounterWait</h1>
+    <p class="cta"><a class="button" href="https://apps.apple.com/app/id6818816505">App Store for iPhone and iPad</a></p>
+    <p class="fine">The Android app is coming soon. <a href="./">Go to counterwait.app</a></p>
+  </section>
+</main>
+</body>
+</html>
