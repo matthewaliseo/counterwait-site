@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FFF8F2" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#17112A" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0E111A" media="(prefers-color-scheme: dark)">
 <title>CounterWait: Earn Screen Time With Exercise and Chores</title>
 <meta name="description" content="Earn your screen time with exercise and tasks. For families and accountability buddies.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -62,7 +62,12 @@
   </nav>
   <a class="button nav-cta" href="https://apps.apple.com/app/id6818816505">Get the App</a>
 </header>
-<main id="main">
+<section class="wall" aria-label="CounterWait in use">
+  <figure class="ph"><div class="dev"><video autoplay muted loop playsinline poster="hero-approve.jpg" src="hero-approve.mp4" aria-hidden="true"></video></div><figcaption>Approve a chore</figcaption></figure>
+  <figure class="ph up"><div class="dev"><video autoplay muted loop playsinline poster="hero-unlock.jpg" src="hero-unlock.mp4" aria-hidden="true"></video></div><figcaption>Open your apps</figcaption></figure>
+  <figure class="ph"><div class="dev"><img src="hero-chart.jpg" alt="" width="470" height="1024"></div><figcaption>Share the chores</figcaption></figure>
+</section>
+<section class="band" aria-label="CounterWait">
   <section class="hero">
     <figure class="scene">
       <video class="scene-video" autoplay muted loop playsinline preload="auto" poster="opening-scene-poster.jpg" width="540" height="960" aria-hidden="true">
@@ -77,6 +82,9 @@
       <p class="fine">Free on the App Store for iPhone and iPad.</p>
     </div>
   </section>
+</section>
+<main id="main">
+
   <section class="demo-row">
     <div class="demo-col">
       <figure class="demo">
@@ -186,9 +194,10 @@
 <script>
 (function () {
   var v = document.querySelector('.scene-video');
+  var wall = document.querySelectorAll('.wall video');
   if (!v || !window.matchMedia) return;
   var still = window.matchMedia('(prefers-reduced-motion: reduce)');
-  function apply() { if (still.matches) { v.removeAttribute('autoplay'); v.pause(); } else { v.play().catch(function () {}); } }
+  function apply() { [v].concat([].slice.call(wall)).forEach(function (x) { if (still.matches) { x.removeAttribute('autoplay'); x.pause(); } else { x.play().catch(function () {}); } }); }
   apply();
   if (still.addEventListener) still.addEventListener('change', apply);
 })();
