@@ -242,3 +242,22 @@ details.transcript ul { padding-left: 1.1rem; }
 footer.site .get-qr { margin: 14px 0 6px; }
 footer.site .get-qr img { width: 96px; height: 96px; box-shadow: 0 0 0 1px var(--line); }
 .home .band .get-qr p { font-size: 16px; margin: 0; max-width: 240px; }
+
+/* Home: say what it is on the first screen (Lindgaard et al. 2006; Reber & Schwarz 1999). */
+.home .band .hero { padding-top: 28px; padding-bottom: 36px; }
+.home .hero .hero-headline { position: static; width: auto; height: auto; margin: 0 0 6px; overflow: visible; clip: auto; white-space: normal; font-size: 32px; line-height: 1.15; color: #FFFFFF; text-wrap: balance; }
+.home .band .hero .tagline { font-size: 21px; margin: 4px 0 0; }
+.home .band .hero .scene { order: 2; max-width: 200px; margin: 20px auto 0; }
+.home .band .hero .scene video { border-radius: 20px; }
+.home .band .hero .cta { margin-top: 16px; }
+@media (min-width: 960px) {
+  .home .band .hero { grid-template-columns: 1fr 240px; gap: 56px; padding-top: 44px; padding-bottom: 48px; }
+  .home .band .hero .scene { order: 2; max-width: 240px; margin: 0; }
+  .home .hero .hero-headline { font-size: 50px; }
+  .home .band .hero .tagline { font-size: 26px; }
+}
+.keeps ul { margin: 6px 0; padding-left: 22px; }
+.keeps li { margin: 6px 0; color: var(--ink-2); }
+.keeps p { margin: 8px 0; }
+/* Home band starts a step lower in the app gradient so the white intro text keeps 4.5:1 (WCAG AA). */
+.home .band { background: var(--brush), linear-gradient(180deg, #D63F24 0%, #CF3930 22%, #B8233F 66%, #A31750 100%); }
