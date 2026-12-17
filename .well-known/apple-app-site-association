@@ -6,7 +6,9 @@
         "components": [
           { "/": "/buddy", "comment": "Buddy request: opens Be Someone's Buddy in CounterWait" },
           { "/": "/buddy.html" },
-          { "/": "/buddy/" }
+          { "/": "/buddy/" },
+          { "/": "/open/join", "comment": "3.0 family and buddy invite (counterwait.app/open/join#i=...): opens Join in CounterWait" },
+          { "/": "/open/join/" }
         ]
       }
     ]
