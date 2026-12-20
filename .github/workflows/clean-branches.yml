@@ -1,0 +1,54 @@
+name: Clean up old branches
+
+# Run by hand, only after Matthew picks it on a card. Each named branch's last
+# commit is kept as tag archive/<name>, then the branch is deleted, so the work
+# stays reachable. Never touches main or a branch with an open pull request.
+
+on:
+  workflow_dispatch:
+    inputs:
+      delete:
+        description: 'Type "yes" to archive and delete. Anything else only lists what would happen.'
+        required: false
+        default: 'no'
+      archive:
+        description: 'Comma-separated branches to keep as tags archive/<name> and then delete.'
+        required: true
+
+permissions:
+  contents: write
+  pull-requests: read
+
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        env:
+          DELETE_INPUT: ${{ inputs.delete }}
+          ARCHIVE_INPUT: ${{ inputs.archive }}
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const doDelete = (process.env.DELETE_INPUT || '').trim().toLowerCase() === 'yes';
+            const keep = new Set(['main', 'gh-pages']);
+            const branches = await github.paginate(github.rest.repos.listBranches, { owner, repo, per_page: 100 });
+            const pulls = await github.paginate(github.rest.pulls.list, { owner, repo, state: 'open', per_page: 100 });
+            const openHeads = new Set(pulls.map(p => p.head.ref));
+            const names = (process.env.ARCHIVE_INPUT || '').split(',').map(s => s.trim()).filter(Boolean);
+            const done = [], planned = [], failed = [];
+            for (const name of names) {
+              const b = branches.find(x => x.name === name);
+              if (!b || keep.has(name) || openHeads.has(name)) { failed.push(`${name}: not found, kept or has an open pull request`); continue; }
+              if (!doDelete) { planned.push(`${name} ${b.commit.sha}`); continue; }
+              try {
+                await github.rest.git.createRef({ owner, repo, ref: `refs/tags/archive/${name}`, sha: b.commit.sha });
+                await github.rest.git.deleteRef({ owner, repo, ref: `heads/${name}` });
+                done.push(`${name} ${b.commit.sha} (tag archive/${name})`);
+              } catch (e) { failed.push(`${name}: ${e.message}`); }
+            }
+            const s = core.summary.addHeading(doDelete ? `Archived and deleted ${done.length} branches` : `Would archive and delete ${planned.length} branches (nothing changed)`);
+            if (failed.length) s.addHeading('Skipped', 3).addList(failed);
+            s.addList(doDelete ? done : planned);
+            await s.write();
+            core.notice(doDelete ? `Archived ${done.length}, skipped ${failed.length}.` : `Would archive ${planned.length}, skip ${failed.length}.`);
